@@ -1,43 +1,54 @@
 # BarberPro
 
-BarberPro është një sistem PHP për rezervimin e takimeve në një berbereshop. Përfshin faqe publike, rezervime online, orare të disponueshme dhe panel administrimi.
+BarberPro is a PHP-based barbershop appointment booking system. It includes a public website, online appointment booking, real-time availability checks, and an administration panel for managing appointments, barbers, and services.
 
-## Teknologjitë
+## Features
+
+- Browse barbershop services, prices, and barbers
+- Book appointments online and check available time slots
+- Manage appointments, barbers, and services from the admin panel
+- Responsive interface built with Bootstrap
+- MySQL/MariaDB database access through PDO
+
+## Technologies
 
 - PHP 8+
 - MariaDB/MySQL
-- HTML5 dhe CSS3
+- HTML5 and CSS3
 - JavaScript
 - Bootstrap 5
 - PDO
 
-## Instalimi lokal
+## Local Setup
 
-1. Instalo XAMPP ose një mjedis ekuivalent me PHP dhe MariaDB.
-2. Vendos projektin në folderin `htdocs` ose nis serverin PHP.
-3. Importo skedarin `sql/database.sql` në MySQL.
-4. Kopjo `.env.example` si `.env` dhe rregullo të dhënat e databazës.
-5. Hap projektin në shfletues.
+1. Install XAMPP or an equivalent environment with PHP and MariaDB/MySQL.
+2. Clone or copy this project into your web server's document root (for example, `htdocs`), or run PHP's built-in development server from the project directory.
+3. Create and seed the database by importing `sql/database.sql` into MySQL/MariaDB.
+4. Copy `.env.example` to `.env` and update the database connection settings.
+5. Start Apache and MySQL, then open the website in your browser.
+
+To run PHP's built-in development server:
 
 ```powershell
 php -S 127.0.0.1:8080
 ```
 
-Hyrja: `http://127.0.0.1:8080/index.php`
+Open the site at <http://127.0.0.1:8080/index.php>.
 
-## Paneli administrator
+## Admin Panel
 
-Hyrja: `http://127.0.0.1:8080/admin/login.php`
+Open <http://127.0.0.1:8080/admin/login.php>.
 
-Përdoruesi fillestar:
-- Përdoruesi: `admin`
-- Fjalëkalimi: `admin123`
+Default credentials:
 
-Ndrysho fjalëkalimin e administratorit menjëherë pas publikimit.
+- Username: `admin`
+- Password: `admin123`
 
-## Konfigurimi i databazës
+Change the default administrator password before deploying this application to a public or production environment.
 
-Shembull i `.env`:
+## Database Configuration
+
+Create a local `.env` file based on `.env.example`:
 
 ```env
 DB_HOST=localhost
@@ -46,15 +57,20 @@ DB_USER=root
 DB_PASS=
 ```
 
-Mos publikoni `.env` në GitHub.
+Never commit `.env` or other secrets to GitHub.
 
-## Struktura
+## Project Structure
 
-- `index.php`, `services.php`, `book.php` - faqet publike
-- `actions/` - procesimi i formularëve
-- `api/` - oraret e disponueshme
-- `admin/` - paneli i administratorit
-- `includes/` - përbërës dhe funksione të përbashkëta
-- `config/` - konfigurimi i databazës
-- `assets/` - CSS dhe JavaScript
-- `sql/` - struktura dhe të dhënat fillestare
+```text
+actions/     Form processing
+admin/       Admin panel
+api/         Available appointment slots
+assets/      CSS and JavaScript
+config/      Database configuration
+includes/    Shared components and functions
+sql/         Database schema and seed data
+```
+
+## License
+
+See [LICENSE](LICENSE).
