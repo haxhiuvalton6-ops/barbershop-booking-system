@@ -1,0 +1,37 @@
+:root { --gold: #c9a227; --gold-dark: #a9841f; --dark: #111; }
+* { font-family: 'Inter', sans-serif; }
+body { background: #f7f7f5; }
+.brand-title { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 1.6rem !important; }
+.main-content { padding-top: 76px; min-height: 70vh; }
+.navbar { backdrop-filter: blur(12px); }
+.navbar-brand { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 1.45rem; }
+.nav-link { font-weight: 500; }
+.btn-gold { background: var(--gold); color: #111; font-weight: 700; border: none; box-shadow: 0 6px 18px rgba(201,162,39,.18); }
+.btn-gold:hover { background: #b8922a; color: #111; }
+.nav-link.active { color: var(--gold) !important; }
+.hero-barber {
+    background: linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.35)),
+    url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&q=85') center/cover;
+    color: #fff; padding: 7rem 0; min-height: 72vh; display: flex; align-items: center;
+}
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.2rem, 7vw, 5.8rem); letter-spacing: 3px; line-height: .95; }
+.page-header { background: var(--dark); color: #fff; padding: 3rem 0; text-align: center; }
+.service-card, .barber-card { background: #fff; border: 1px solid #eee; border-radius: 14px; transition: .25s; height: 100%; }
+.service-card:hover, .barber-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 14px 35px rgba(0,0,0,.1); }
+.price { color: var(--gold); font-size: 1.4rem; font-weight: 700; }
+.booking-card { background: #fff; border: 1px solid #eee; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+.time-slot { border: 2px solid #ddd; padding: .65rem; text-align: center; cursor: pointer; font-weight: 600; border-radius: 8px; transition: .15s; }
+.time-slot:hover:not(.booked) { border-color: var(--gold); background: #fffbf0; }
+.time-slot.selected { background: var(--gold); border-color: var(--gold); color: #111; }
+.time-slot.booked { background: #f5f5f5; color: #aaa; cursor: not-allowed; text-decoration: line-through; }
+.stat-box { background: #fff; border-radius: 12px; padding: 1.5rem; border: 1px solid #eee; box-shadow: 0 6px 20px rgba(0,0,0,.04); }
+.admin-side { width: 220px; min-height: 100vh; background: #111; position: fixed; z-index: 1040; }
+.admin-side .nav-link { color: #999 !important; padding: .7rem 1.2rem !important; }
+.admin-side .nav-link:hover, .admin-side .nav-link.active { color: var(--gold) !important; background: rgba(255,255,255,.05); }
+.admin-main { margin-left: 220px; padding: 2rem; background: #f4f4f4; min-height: 100vh; }
+@media (max-width: 991.98px) {
+    .admin-side { position: fixed; left: -220px; transition: .25s; box-shadow: 10px 0 30px rgba(0,0,0,.25); }
+    .admin-side.open { left: 0; }
+    .admin-main { margin-left: 0; padding: 1rem; }
+    .hero-barber { padding: 5rem 0; text-align: center; background-position: center; }
+}
